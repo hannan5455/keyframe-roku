@@ -107,8 +107,8 @@ Keyframe is installed by sideloading, using Roku's free Developer Mode.
 3. **On the screen that appears,** note the IP address shown, choose "Enable installer and restart", accept the agreement and set a password. The Roku restarts.
 4. **On your computer,** open a browser and go to `http://` followed by that IP address.
 5. **Sign in** with the username `rokudev` and the password you just set.
-6. **Upload** `keyframe.zip` and click "Install with zip". The slideshow starts on the TV within a few seconds.
-7. **Make it your screensaver.** On the Roku go to Settings → Theme → Screensavers and select "Keyframe (dev)".
+6. **Upload** `keyframe.zip` and click "Install with zip". The page confirms the install. Nothing shows on the TV yet.
+7. **Make it your screensaver.** On the Roku go to Settings → Theme → Screensavers and select "Keyframe (dev)". The slideshow does not run until you do this. After that it starts whenever the Roku has been idle for the screensaver wait time; choose Preview on the same screen to see it straight away.
 
 To update later, upload a newer zip the same way. It replaces the installed version and keeps your album choice.
 
