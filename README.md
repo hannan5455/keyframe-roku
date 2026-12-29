@@ -76,7 +76,7 @@ Keyframe reads up to 10,000 photos per key and follows folders up to 12 levels d
 - **Size:** photos about 1920 pixels on the longest side look best on a 1080p TV (3840 for 4K). Much smaller photos look blurry when stretched to the screen; much larger ones are slower to load.
 - **Use the originals.** Photos that have been sent through a chat, a messaging app or email are often shrunk on the way. Export from the Photos app with File → Export → Export Unmodified Original, or AirDrop them from the phone.
 
-- **Rotation:** phones often store a photo sideways along with a "turn me" tag. Roku ignores that tag, so those photos appear on their side unless they are fixed first.
+- **Rotation:** phones often store a photo sideways along with a "turn me" tag. Roku ignores that tag, but Keyframe reads it from JPG files and turns the photo upright itself, so nothing needs fixing first.
 
 ### The prep tool (Mac)
 
@@ -123,14 +123,14 @@ To update later, upload a newer zip the same way. It replaces the installed vers
 - Roku adds "(dev)" to the name of every sideloaded app. That cannot be removed.
 - A Roku holds one sideloaded app at a time, so installing another developer app replaces Keyframe.
 - On a Roku TV the screensaver generally does not run over a live HDMI input such as a cable box or game console. It runs when the Roku is idle on its home screen or in a paused streaming app.
-- Roku ignores the rotation tag that phones add to photos. Run them through the prep tool so they are stored upright.
+- Roku ignores the rotation tag that phones add to photos. Keyframe reads the tag itself and turns each JPG upright, so photos copied straight from a phone or camera show the right way up.
 
 ## Troubleshooting
 
 | What you see | What to do |
 | --- | --- |
 | "No photos found" | Check that the key is plugged into the Roku and holds JPG, PNG or GIF files. If the Roku does not recognise the key at all, reformat it as FAT32 (this erases it) and copy the photos back. |
-| Sideways photos | The photo is stored rotated with a tag that Roku ignores. Run your photos through `tools/prep_photos.py`. |
+| Sideways photos | Keyframe turns JPGs upright using the rotation tag the camera wrote. A photo that still shows sideways has lost that tag, usually after being edited or passed through a messaging app. Rotate it on a computer and save it again. |
 | Blurry photos | The files are too small. Check their dimensions and re-export from the originals, as described under Preparing photos. |
 | An album is missing from the picker | The folder has no supported photos in it, for example only HEIC files. |
 | The remote sequence does nothing | Press the buttons a little faster, starting from the home screen. |

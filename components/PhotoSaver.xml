@@ -26,7 +26,12 @@
          Poster is treated by Roku as covering its whole 1920x1080 box, even
          where a fitted portrait photo leaves the sides empty, so everything
          behind it (the backdrop) is skipped when drawing. Being very slightly
-         see-through stops that. -->
+         see-through stops that.
+
+         Each photo also sits in a "turn" group. Phones often store a photo
+         sideways plus a tag saying which way up it goes, and Roku ignores the
+         tag, so the tag is read in code and the turn group is rotated about
+         the centre of the screen to stand the photo upright. -->
     <Group id="groupA">
       <Group id="backdropA" visible="false">
         <Poster id="bgA" width="1920" height="1080"
@@ -34,8 +39,10 @@
         <Rectangle width="1920" height="1080" color="0x00000080" />
       </Group>
       <Group id="clipA" clippingRect="[0, 0, 1920, 1080]">
-        <Poster id="a" width="1920" height="1080" opacity="0.99"
-                loadWidth="1920" loadHeight="1080" loadDisplayMode="limitSize" />
+        <Group id="turnA" scaleRotateCenter="[960, 540]">
+          <Poster id="a" width="1920" height="1080" opacity="0.99"
+                  loadWidth="1920" loadHeight="1080" loadDisplayMode="limitSize" />
+        </Group>
       </Group>
     </Group>
     <Group id="groupB" opacity="0">
@@ -46,8 +53,10 @@
         <Rectangle width="1920" height="1080" color="0x00000080" />
       </Group>
       <Group id="clipB" clippingRect="[0, 0, 1920, 1080]">
-        <Poster id="b" width="1920" height="1080" opacity="0.99"
-                loadWidth="1920" loadHeight="1080" loadDisplayMode="limitSize" />
+        <Group id="turnB" scaleRotateCenter="[960, 540]">
+          <Poster id="b" width="1920" height="1080" opacity="0.99"
+                  loadWidth="1920" loadHeight="1080" loadDisplayMode="limitSize" />
+        </Group>
       </Group>
     </Group>
 
