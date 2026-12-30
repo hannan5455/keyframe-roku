@@ -117,7 +117,11 @@ sub showNext()
     m.pending = true
 
     orient = readOrientation(uri)
-    if m.showingB then m.orientA = orient else m.orientB = orient
+    if m.showingB then
+        m.orientA = orient
+    else
+        m.orientB = orient
+    end if
     turnBackdrop(m.nextBackdrop, orient)
 
     if m.fill then m.nextBackdrop.uri = uri
@@ -160,9 +164,6 @@ sub tryReveal()
     if not (m.pending and m.photoReady and m.backdropDone) then return
     m.pending = false
     m.failures = 0
-    ' Orientation tag (1 to 8) of the photo on each slide; 1 means upright
-    m.orientA = 1
-    m.orientB = 1
 
     isB = m.nextPhoto.isSameNode(m.b)
     layoutPhoto(isB)
@@ -276,15 +277,15 @@ function readOrientation(uri as string) as integer
     if n < 4 or bytes[0] <> 255 or bytes[1] <> 216 then return 1
 
     ' Step through the blocks at the start of the file to the "Exif" block
-    pos = 2
-    while pos + 10 <= n
-        if bytes[pos] <> 255 then return 1
-        marker = bytes[pos + 1]
+    offset = 2
+    while offset + 10 <= n
+        if bytes[offset] <> 255 then return 1
+        marker = bytes[offset + 1]
         if marker = 218 or marker = 217 then return 1
-        if marker = 225 and bytes[pos + 4] = 69 and bytes[pos + 5] = 120 and bytes[pos + 6] = 105 and bytes[pos + 7] = 102 then
-            return exifOrientation(bytes, pos + 10, n)
+        if marker = 225 and bytes[offset + 4] = 69 and bytes[offset + 5] = 120 and bytes[offset + 6] = 105 and bytes[offset + 7] = 102 then
+            return exifOrientation(bytes, offset + 10, n)
         end if
-        pos = pos + 2 + bytes[pos + 2] * 256 + bytes[pos + 3]
+        offset = offset + 2 + bytes[offset + 2] * 256 + bytes[offset + 3]
     end while
     return 1
 end function
